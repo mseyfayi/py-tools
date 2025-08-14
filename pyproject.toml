@@ -1,8 +1,43 @@
 [project]
-name = "ai-tools"
+name = "agentic"
 version = "0.1.0"
-description = "Add your description here"
-requires-python = ">=3.13"
-dependencies = [
-    "pydantic-ai>=0.6.1",
+description = "Pydantic-powered tools for building reliable, type-safe AI agents."
+authors = [
+    { name = "Mohammad Seyfayi", email = "mohammad.seyfayi@tapsi.cab" }
 ]
+readme = "README.md"
+requires-python = ">=3.13"
+license = { text = "MIT" }
+
+dependencies = [
+    "hatchling>=1.27.0",
+    "pydantic-ai>=0.6.1",
+    "pytest>=8.4.1",
+    "setuptools>=61.0",
+]
+
+[dependency-groups]
+dev = [
+    "black>=25.1.0",
+    "ruff>=0.12.8",
+]
+
+[tool.ruff]
+line-length = 120
+indent-width = 4
+select = ["E", "F"]  # Error and formatting checks
+target-version = "py313"
+
+[tool.black]
+line-length = 120
+
+[tool.mypy]
+python_version = "3.9"
+check_untyped_defs = true
+disallow_untyped_defs = true
+warn_return_any = true
+warn_unused_ignores = true
+
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
