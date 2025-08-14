@@ -3,4 +3,6 @@ name = "ai-tools"
 version = "0.1.0"
 description = "Add your description here"
 requires-python = ">=3.13"
-dependencies = []
+dependencies = [
+    "pydantic-ai>=0.6.1",
+]
