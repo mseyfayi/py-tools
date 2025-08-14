@@ -5,7 +5,7 @@ from typing import Any, Optional
 
 class AbstractAgentic(ABC):
     @abstractmethod
-    def get_tool(self, *args: Optional[Any]) -> Tool:
+    def get_tool(self) -> Tool:
         pass
 
     @abstractmethod
