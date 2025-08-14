@@ -1,11 +1,11 @@
 import os
 from collections import defaultdict
-from typing import Any, List, Optional
+from typing import List, Optional
 
 from opentelemetry import trace
 from pydantic_ai import Tool
 
-from .constants import DEFAULT_IGNORED_DIRS,DEFAULT_IGNORED_EXTENSIONS
+from .constants import DEFAULT_IGNORED_DIRS, DEFAULT_IGNORED_EXTENSIONS
 
 
 class ListProjectFilesTool:
@@ -20,7 +20,7 @@ class ListProjectFilesTool:
     def get_tool(self):
         return Tool(self._run, name="List-Project-Files-Tool", takes_ctx=False, max_retries=2)
 
-    def _run(self, directory: str) -> Any:
+    def _run(self, directory: str) -> str:
         """List files in a directory recursively, grouping them by directory.
 
         This function walks through the directory tree starting from the given path,
