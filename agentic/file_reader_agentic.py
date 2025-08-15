@@ -27,6 +27,12 @@ class FileReaderAgentic(AbstractAgentic):
                 If the file cannot be read, returns an error message with details about the failure.
         """
 
+        # Input validation
+        if line_number < 0:
+            raise ValueError("line_number must be non-negative")
+        if line_count < 0:
+            raise ValueError("line_count must be non-negative")
+
         trace.get_current_span().set_attribute("input", file_path)
 
         if not os.path.exists(file_path):
@@ -39,8 +45,7 @@ class FileReaderAgentic(AbstractAgentic):
 
                 if line_number > 0:
                     lines = lines[line_number:]
-                if line_count > 0:
-                    lines = lines[:line_count]
+                lines = lines[:line_count]
 
                 output = (
                     f"File Line:{line_number} to {line_number + line_count} from: {total_lines}\n--- start---\n"
