@@ -12,7 +12,18 @@ class ReadPrivateNetworkAgentic(AbstractAgentic):
         pass
 
     def get_tool(self, ):
-        description = f"Read a page from the private network that wil start with {self.private_base_url} and return its contents."
+        summary = f"Read a page from the private network that wil start with {self.private_base_url} and return its contents."
+        description = (
+            f"<summary>{summary}</summary>"
+            '<returns>\n'
+            '<type>str</type>\n'
+            '<description>The content of the page.\n'
+            '    If the page cannot be found, raises a ModelRetry with a "Page not found" '
+            'message.\n'
+            '    If there is a network or other failure, raises a ModelRetry with details '
+            'about the failure.</description>\n'
+            '</returns>'
+        )
         return Tool(self._run, name="Read-Private-Network-Agentic", takes_ctx=False, max_retries=2, description=description)
 
     def _run(self, url: str) -> str:
