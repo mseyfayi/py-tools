@@ -6,13 +6,14 @@ from opentelemetry import trace
 from pydantic_ai import Tool
 
 from .constants import DEFAULT_IGNORED_DIRS, DEFAULT_IGNORED_EXTENSIONS
+from agentic.abstract_agentic import AbstractAgentic
 
 
-class ListProjectFilesAgentic:
+class ListProjectFilesAgentic(AbstractAgentic):
     def __init__(
-        self,
-        ignored_dirs: Optional[List[str]] = DEFAULT_IGNORED_DIRS,
-        ignored_extensions: Optional[List[str]] = DEFAULT_IGNORED_EXTENSIONS,
+            self,
+            ignored_dirs: Optional[List[str]] = DEFAULT_IGNORED_DIRS,
+            ignored_extensions: Optional[List[str]] = DEFAULT_IGNORED_EXTENSIONS,
     ):
         self.ignored_dirs = ignored_dirs or []
         self.ignored_extensions = ignored_extensions or []
@@ -51,7 +52,7 @@ class ListProjectFilesAgentic:
 
         for root, _, files in os.walk(directory):
             # Skip ignored directories
-            if self.ignored_dirs and any(ignored_dir in root for ignored_dir in self.ignored_dirs):
+            if self.ignored_dirs and any(root.endswith(ignored_dir) for ignored_dir in self.ignored_dirs):
                 continue
 
             # Get relative directory path
