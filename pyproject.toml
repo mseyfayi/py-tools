@@ -1,5 +1,5 @@
 [project]
-name = "agentic"
+name = "py-agent-tools"
 version = "0.1.0"
 description = "Pydantic-powered tools for building reliable, type-safe AI agents."
 authors = [
@@ -47,5 +47,5 @@ requires = ["hatchling"]
 build-backend = "hatchling.build"
 
 [project.urls]
-Homepage = "https://github.com/mseyfayi/agentic"
-Issues = "https://github.com/mseyfayi/agentic/issues"
+Homepage = "https://github.com/mseyfayi/py-agent-tools"
+Issues = "https://github.com/mseyfayi/py-agent-tools/issues"

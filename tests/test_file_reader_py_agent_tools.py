@@ -2,12 +2,12 @@ import pytest
 from pydantic_ai import ModelRetry
 from unittest.mock import patch, MagicMock
 
-from agentic.file_reader_agentic import FileReaderAgentic
+from py_agent_tools.file_reader_py_agent_tools import FileReaderPyAgentTools
 
 
 @pytest.fixture
 def file_reader():
-    return FileReaderAgentic()
+    return FileReaderPyAgentTools()
 
 
 @pytest.fixture
@@ -21,7 +21,7 @@ def temp_file(tmp_path):
 
 def test_get_tool(file_reader):
     tool = file_reader.get_tool()
-    assert tool.name == "File-Reader-Agentic"
+    assert tool.name == "File-Reader-PyAgentTools"
     assert tool.takes_ctx is False
     assert tool.max_retries == 2
     expected_description = (

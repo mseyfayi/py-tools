@@ -1,17 +1,17 @@
 import pytest
 from unittest.mock import patch, MagicMock
 
-from agentic.list_project_files_agentic import ListProjectFilesAgentic
+from py_agent_tools.list_project_files_py_agent_tools import ListProjectFilesPyAgentTools
 
 
 @pytest.fixture
 def project_lister():
-    return ListProjectFilesAgentic()
+    return ListProjectFilesPyAgentTools()
 
 
 @pytest.fixture
 def custom_lister():
-    return ListProjectFilesAgentic(
+    return ListProjectFilesPyAgentTools(
         ignored_dirs=["custom_ignore_dir"],
         ignored_extensions=[".ignore"]
     )
@@ -46,7 +46,7 @@ def mock_directory_structure(tmp_path):
 
 def test_get_tool(project_lister):
     tool = project_lister.get_tool()
-    assert tool.name == "List-Project-Files-Agentic"
+    assert tool.name == "List-Project-Files-PyAgentTools"
     assert tool.takes_ctx is False
     assert tool.max_retries == 2
     expected_description = (
@@ -122,7 +122,7 @@ def test_run_directory_not_found(project_lister):
 
 
 def test_run_with_no_ignores():
-    lister = ListProjectFilesAgentic(ignored_dirs=[], ignored_extensions=[])
+    lister = ListProjectFilesPyAgentTools(ignored_dirs=[], ignored_extensions=[])
     with patch('os.walk') as mock_walk:
         mock_walk.return_value = [
             ("/root", [".git", "docs"], ["file1.txt", "file2.py"]),
