@@ -1,20 +1,20 @@
 import pytest
 from typing import Any
 from pydantic_ai import Tool
-from py_agent_tools.abstract_py_agent_tools import AbstractPyAgentTools
+from py_tools.abstract_py_tools import AbstractPyTools
 
 
 def test_abstract_class_cannot_be_instantiated():
-    """Test that AbstractPyAgentTools cannot be instantiated directly"""
+    """Test that AbstractPyTools cannot be instantiated directly"""
     with pytest.raises(TypeError) as excinfo:
-        AbstractPyAgentTools()
+        AbstractPyTools()
     assert "Can't instantiate abstract class" in str(excinfo.value)
 
 
 def test_concrete_class_must_implement_abstract_methods():
     """Test that concrete subclasses must implement all abstract methods"""
 
-    class IncompleteConcreteClass(AbstractPyAgentTools):
+    class IncompleteConcreteClass(AbstractPyTools):
         pass  # Doesn't implement required methods
 
     with pytest.raises(TypeError) as excinfo:
@@ -25,7 +25,7 @@ def test_concrete_class_must_implement_abstract_methods():
 def test_complete_concrete_class_works():
     """Test that a properly implemented concrete class works"""
 
-    class CompleteConcreteClass(AbstractPyAgentTools):
+    class CompleteConcreteClass(AbstractPyTools):
         def get_tool(self) -> Tool:
             return Tool(self._run, name="test-tool", takes_ctx=False)
 

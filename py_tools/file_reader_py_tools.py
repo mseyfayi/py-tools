@@ -3,15 +3,15 @@ import os
 from opentelemetry import trace
 from pydantic_ai import ModelRetry, Tool
 
-from py_agent_tools.abstract_py_agent_tools import AbstractPyAgentTools
+from py_tools.abstract_py_tools import AbstractPyTools
 
 
-class FileReaderPyAgentTools(AbstractPyAgentTools):
+class FileReaderPyTools(AbstractPyTools):
     def __init__(self):
         pass
 
     def get_tool(self):
-        return Tool(self._run, name="File-Reader-PyAgentTools", takes_ctx=False, max_retries=2)
+        return Tool(self._run, name="File-Reader-PyTools", takes_ctx=False, max_retries=2)
 
     def _run(self, file_path: str, line_number: int = 0, line_count: int = 200) -> str:
         """Read a file and return its contents.

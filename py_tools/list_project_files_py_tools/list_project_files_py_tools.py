@@ -6,10 +6,10 @@ from opentelemetry import trace
 from pydantic_ai import Tool
 
 from .constants import DEFAULT_IGNORED_DIRS, DEFAULT_IGNORED_EXTENSIONS
-from py_agent_tools.abstract_py_agent_tools import AbstractPyAgentTools
+from py_tools.abstract_py_tools import AbstractPyTools
 
 
-class ListProjectFilesPyAgentTools(AbstractPyAgentTools):
+class ListProjectFilesPyTools(AbstractPyTools):
     def __init__(
             self,
             ignored_dirs: Optional[List[str]] = DEFAULT_IGNORED_DIRS,
@@ -19,7 +19,7 @@ class ListProjectFilesPyAgentTools(AbstractPyAgentTools):
         self.ignored_extensions = ignored_extensions or []
 
     def get_tool(self):
-        return Tool(self._run, name="List-Project-Files-PyAgentTools", takes_ctx=False, max_retries=2)
+        return Tool(self._run, name="List-Project-Files-PyTools", takes_ctx=False, max_retries=2)
 
     def _run(self, directory: str) -> str:
         """List files in a directory recursively, grouping them by directory.

@@ -3,7 +3,7 @@ from pydantic_ai import Tool
 from typing import Any, Optional
 
 
-class AbstractPyAgentTools(ABC):
+class AbstractPyTools(ABC):
     @abstractmethod
     def get_tool(self) -> Tool:
         pass

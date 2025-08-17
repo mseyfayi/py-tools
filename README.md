@@ -1,4 +1,4 @@
-# PyAgentTools
+# PyTools
 
 A collection of Pydantic-powered tools for building AI agents.  
 Includes utilities such as file readers, file listers, private network readers, crawlers, and more — all designed to integrate smoothly with agent frameworks.
@@ -17,29 +17,29 @@ Includes utilities such as file readers, file listers, private network readers, 
 ## 📦 Installation
 
 ```bash
-pip install py_agent_tools
+pip install py_tools
 ```
 
 Or, if you’re using uv
 ```bash
-uv pip install py_agent_tools
+uv pip install py_tools
 ```
 
 ## 🛠️ Usage
 
 ```python
-from py_agent_tools import FileReaderPyAgentTools, ListProjectFilesPyAgentTools, ReadPrivateNetworkPyAgentTools
+from py_tools import FileReaderPyTools, ListProjectFilesPyTools, ReadPrivateNetworkPyTools
 from pydantic_ai import Agent
 
 # Example usage
-tool = FileReaderPyAgentTools().get_tool()
+tool = FileReaderPyTools().get_tool()
 Agent(
     name="Example Agent",
     # ...
     tools=[
-        FileReaderPyAgentTools().get_tool(),
-        ListProjectFilesPyAgentTools().get_tool(),
-        ReadPrivateNetworkPyAgentTools("https://example.private.tech").get_tool()
+        FileReaderPyTools().get_tool(),
+        ListProjectFilesPyTools().get_tool(),
+        ReadPrivateNetworkPyTools("https://example.private.tech").get_tool()
     ]
 )
 ```

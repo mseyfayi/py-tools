@@ -3,10 +3,10 @@ import requests
 from pydantic_ai import Tool, ModelRetry
 from opentelemetry import trace
 
-from py_agent_tools.abstract_py_agent_tools import AbstractPyAgentTools
+from py_tools.abstract_py_tools import AbstractPyTools
 
 
-class ReadPrivateNetworkPyAgentTools(AbstractPyAgentTools):
+class ReadPrivateNetworkPyTools(AbstractPyTools):
     def __init__(self, private_base_url: str):
         self.private_base_url = private_base_url
         pass
@@ -24,7 +24,7 @@ class ReadPrivateNetworkPyAgentTools(AbstractPyAgentTools):
             'about the failure.</description>\n'
             '</returns>'
         )
-        return Tool(self._run, name="Read-Private-Network-PyAgentTools", takes_ctx=False, max_retries=2, description=description)
+        return Tool(self._run, name="Read-Private-Network-PyTools", takes_ctx=False, max_retries=2, description=description)
 
     def _run(self, url: str) -> str:
         """Read a page from the private network and return its contents.

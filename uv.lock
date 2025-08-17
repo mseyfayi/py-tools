@@ -15,7 +15,7 @@ wheels = [
 ]
 
 [[package]]
-name = "py_agent_tools"
+name = "py_tools"
 version = "0.1.0"
 source = { editable = "." }
 dependencies = [
