@@ -17,14 +17,17 @@ dependencies = [
     "setuptools>=61.0",
 ]
 
-[project.optional-dependencies]
+[dependency-groups]
 dev = [
     "black>=25.1.0",
     "ruff>=0.12.9",
 ]
 
+[tool.hatch.build.targets.wheel]
+packages = ["ToolsPydantic"]
+
 [tool.hatch.build.targets.sdist]
-include = ["/README.md", "CHANGELOG.md", "/Makefile", "/logfire", "/tests"]
+include = ["/README.md", "CHANGELOG.md", "/tests", "ToolsPydantic"]
 
 [tool.ruff]
 line-length = 120
