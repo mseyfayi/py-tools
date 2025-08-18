@@ -1,7 +1,7 @@
 import pytest
 from unittest.mock import patch, MagicMock
 
-from py_tools.list_project_files_py_tools import ListProjectFilesPyTools
+from ToolsPydantic.list_project_files_py_tools import ListProjectFilesPyTools
 
 
 @pytest.fixture

@@ -1,6 +1,6 @@
 [project]
 name = "py-tools"
-version = "0.1.0"
+version = "0.2.0"
 description = "Pydantic-powered tools for building reliable, type-safe AI agents."
 authors = [
     { name = "Mohammad Seyfayi", email = "mohammad.seyfayi@tapsi.cab" }

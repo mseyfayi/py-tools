@@ -6,7 +6,7 @@ from opentelemetry import trace
 from pydantic_ai import Tool
 
 from .constants import DEFAULT_IGNORED_DIRS, DEFAULT_IGNORED_EXTENSIONS
-from py_tools.abstract_py_tools import AbstractPyTools
+from ToolsPydantic.abstract_py_tools import AbstractPyTools
 
 
 class ListProjectFilesPyTools(AbstractPyTools):

@@ -3,7 +3,7 @@ import os
 from opentelemetry import trace
 from pydantic_ai import ModelRetry, Tool
 
-from py_tools.abstract_py_tools import AbstractPyTools
+from ToolsPydantic.abstract_py_tools import AbstractPyTools
 
 
 class FileReaderPyTools(AbstractPyTools):

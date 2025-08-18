@@ -2,7 +2,7 @@ import pytest
 from pydantic_ai import ModelRetry
 from unittest.mock import patch, MagicMock
 
-from py_tools.file_reader_py_tools import FileReaderPyTools
+from ToolsPydantic.file_reader_py_tools import FileReaderPyTools
 
 
 @pytest.fixture

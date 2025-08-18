@@ -3,7 +3,7 @@ import requests
 from pydantic_ai import Tool, ModelRetry
 from opentelemetry import trace
 
-from py_tools.abstract_py_tools import AbstractPyTools
+from ToolsPydantic.abstract_py_tools import AbstractPyTools
 
 
 class ReadPrivateNetworkPyTools(AbstractPyTools):

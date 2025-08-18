@@ -1,7 +1,7 @@
 import pytest
 from unittest.mock import patch, MagicMock
 from pydantic_ai import ModelRetry
-from py_tools.read_private_network_py_tools import ReadPrivateNetworkPyTools
+from ToolsPydantic.read_private_network_py_tools import ReadPrivateNetworkPyTools
 import requests
 
 PRIVATE_BASE_URL = "https://internal.example.com"

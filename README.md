@@ -17,18 +17,18 @@ Includes utilities such as file readers, file listers, private network readers, 
 ## 📦 Installation
 
 ```bash
-pip install py_tools
+pip install tools-pydantic
 ```
 
 Or, if you’re using uv
 ```bash
-uv pip install py_tools
+uv pip install tools-pydantic
 ```
 
 ## 🛠️ Usage
 
 ```python
-from py_tools import FileReaderPyTools, ListProjectFilesPyTools, ReadPrivateNetworkPyTools
+from ToolsPydantic import FileReaderPyTools, ListProjectFilesPyTools, ReadPrivateNetworkPyTools
 from pydantic_ai import Agent
 
 # Example usage

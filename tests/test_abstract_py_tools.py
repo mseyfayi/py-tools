@@ -1,7 +1,7 @@
 import pytest
 from typing import Any
 from pydantic_ai import Tool
-from py_tools.abstract_py_tools import AbstractPyTools
+from ToolsPydantic.abstract_py_tools import AbstractPyTools
 
 
 def test_abstract_class_cannot_be_instantiated():
